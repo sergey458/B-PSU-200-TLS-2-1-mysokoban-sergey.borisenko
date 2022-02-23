@@ -1,0 +1,84 @@
+/*
+** EPITECH PROJECT, 2021
+** printf_xx
+** File description:
+** printf_xx
+*/
+#include <stdio.h>
+#include <stdlib.h>
+#include "include/my.h"
+
+int count_int2(int dec)
+{
+    int compteur = 0;
+
+    while (dec != 0) {
+        dec = dec / 10;
+        compteur++;
+    }
+    return compteur;
+}
+
+void display2(char *hex, int len1)
+{
+    int i = 0;
+
+    if (my_strlen(hex) != 1)
+        hex[len1] = '\0';
+    else {
+        hex[len1 + 1] = '\0';
+    }
+    my_revstr(hex);
+    if (hex[i] == '0' && my_strlen(hex) != 1) {
+        while (hex[i] != '\0') {
+            hex[i] = hex[i + 1];
+            i++;
+        }
+    }
+    my_putstr(hex);
+}
+
+char *make_str_char2(int *hex1, int len1)
+{
+    char *hex;
+
+    hex = malloc(sizeof(char) * (len1 + 1));
+    for (int i = 0; i < len1 + 1; i++) {
+        if (hex1[i] == 10)
+            hex[i] = 'A';
+        if (hex1[i] == 11)
+            hex[i] = 'B';
+        if (hex1[i] == 12)
+            hex[i] = 'C';
+        if (hex1[i] == 13)
+            hex[i] = 'D';
+        if (hex1[i] == 14)
+            hex[i] = 'E';
+        if (hex1[i] == 15)
+            hex[i] = 'F';
+        if (hex[i] < 10)
+            hex[i] = hex1[i] + 48;
+    }
+    return hex;
+}
+
+void printf_xx(int dec)
+{
+    int *hex1;
+    int len1 = count_int2(dec);
+    int rest;
+    int i = 0;
+    char *hex;
+
+    hex1 = malloc(sizeof(int) * (len1));
+    while (dec != 0) {
+        rest = dec % 16;
+        dec = dec / 16;
+        hex1[i] = rest;
+        i++;
+    }
+    hex = make_str_char2(hex1, len1);
+    display2(hex, len1);
+    free(hex);
+    free(hex1);
+}
