@@ -16,8 +16,8 @@
 char *read_map(void)
 {
     struct stat sb;
-    int fd = open("map", O_RDONLY);
-    int n = stat("map", &sb);
+    int fd = open("my_map", O_RDONLY);
+    int n = stat("my_map", &sb);
     int x = sb.st_size;
     char buffer[x];
     char *ptr;
@@ -64,46 +64,50 @@ char **make_str(char *buffer, int *cl)
     return map;
 }
 
-void print_map(void)
-{
-}
-
 int check_conditions(int *xy, int key, int end, char **map)
 {
     if (key == 32)
         end = 1;
     if (key == 259 && map[xy[0] - 1][xy[1]] != '#') {
         if (map[xy[0] - 1][xy[1]] == 'X' && map[xy[0] - 2][xy[1]] != 'X') {
-            map[xy[0] - 1][xy[1]] = ' ';
-            map[xy[0] - 2][xy[1]] = 'X';
-            xy[0] = xy[0] - 1;
+            if (map[xy[0] - 2][xy[1]] != '#') {
+                map[xy[0] - 1][xy[1]] = ' ';
+                map[xy[0] - 2][xy[1]] = 'X';
+                xy[0] = xy[0] - 1;
+            }
         }
         if (map[xy[0] - 1][xy[1]] != 'X')
             xy[0] = xy[0] - 1;
     }
     if (key == 261 && map[xy[0]][xy[1] + 1] != '#') {
         if (map[xy[0]][xy[1] + 1] == 'X' && map[xy[0]][xy[1] + 2] != 'X') {
-            map[xy[0]][xy[1] + 1] = ' ';
-            map[xy[0]][xy[1] + 2] = 'X';
-            xy[1] = xy[1] + 1;
+            if (map[xy[0]][xy[1] + 2] != '#') {
+                map[xy[0]][xy[1] + 1] = ' ';
+                map[xy[0]][xy[1] + 2] = 'X';
+                xy[1] = xy[1] + 1;
+            }
         }
         if (map[xy[0]][xy[1] + 1] != 'X')
             xy[1] = xy[1] + 1;
     }
     if (key == 258 && map[xy[0] + 1][xy[1]] != '#') {
         if (map[xy[0] + 1][xy[1]] == 'X' && map[xy[0] + 2][xy[1]] != 'X') {
-            map[xy[0] + 1][xy[1]] = ' ';
-            map[xy[0] + 2][xy[1]] = 'X';
-            xy[0] = xy[0] + 1;
+            if (map[xy[0] + 2][xy[1]] != '#') {
+                map[xy[0] + 1][xy[1]] = ' ';
+                map[xy[0] + 2][xy[1]] = 'X';
+                xy[0] = xy[0] + 1;
+            }
         }
         if (map[xy[0] + 1][xy[1]] != 'X')
             xy[0] = xy[0] + 1;
     }
     if (key == 260 && map[xy[0]][xy[1] - 1] != '#') {
         if (map[xy[0]][xy[1] - 1] == 'X' && map[xy[0]][xy[1] - 2] != 'X') {
-            map[xy[0]][xy[1] - 1] = ' ';
-            map[xy[0]][xy[1] - 2] = 'X';
-            xy[1] = xy[1] - 1;
+            if (map[xy[0]][xy[1] - 2] != '#') {
+                map[xy[0]][xy[1] - 1] = ' ';
+                map[xy[0]][xy[1] - 2] = 'X';
+                xy[1] = xy[1] - 1;
+            }
         }
         if (map[xy[0]][xy[1] - 1] != 'X')
             xy[1] = xy[1] - 1;
@@ -120,24 +124,35 @@ void moving(void)
     char *buffer = read_map();
     int *cl = make_rect(buffer);
     char **map = make_str(buffer, cl);
+    int o = 0;
 
     getmaxyx(stdscr, xy[0], xy[1]);
     xy[0] = 2;
     xy[1] = 4;
     noecho();
     while (end != 1) {
-        print_map();
         mvprintw(xy[0], xy[1], "%s", player);
         for (int i = 0; i < cl[1]; i++) {
             for (int j = 0; j < cl[0]; j++) {
                 if (xy[0] != i || xy[1] != j)
                     mvprintw(i, j, "%c", map[i][j]);
+                if (map[i][j] == 'O')
+                    o++;
             }
         }
         key = getch();
+        end = check_conditions(xy, key, end, map);
         refresh();
         clear();
-        end = check_conditions(xy, key, end, map);
+        o = 0;
+        for (int i = 0; i < cl[1]; i++) {
+            for (int j = 0; j < cl[0]; j++) {
+                if (map[i][j] == 'O')
+                    o++;
+            }
+        }
+        if (o == 0)
+            end = 1;
     }
 }
 
