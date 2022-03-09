@@ -50,7 +50,9 @@ SRC	=	my_printf/lib/my/my_compute_power_rec.c	\
 		my_printf/binary.c
 
 PROG =		sokoban.c	\
-			file_to_str.c
+			file_to_str.c	\
+			check_conditions.c	\
+			o_manager.c
 
 MAIN	=	my_sokoban
 

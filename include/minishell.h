@@ -11,4 +11,8 @@ int my_printf(char *s, ...);
 char *read_map(char **argv);
 int *make_rect(char *buffer);
 char **make_str(char *buffer, int *cl);
+int check_conditions(int *xy, int key, int end, char **map);
+int check_o(int the_o, char **map, int i, int j);
+void print_pix_map(char **map, int *xy, int i, int j);
+int find_o(int the_o, char **map, int i, int j);
 #endif
