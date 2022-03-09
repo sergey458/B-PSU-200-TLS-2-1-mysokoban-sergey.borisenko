@@ -8,5 +8,7 @@
 #ifndef _BSPRINTF_H_
     #define _BSPRINTF_H_
 int my_printf(char *s, ...);
-int comparator3(char **toodi, char **toodi2, int j, int *ik);
+char *read_map(char **argv);
+int *make_rect(char *buffer);
+char **make_str(char *buffer, int *cl);
 #endif

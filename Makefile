@@ -49,7 +49,8 @@ SRC	=	my_printf/lib/my/my_compute_power_rec.c	\
 		my_printf/count_arguments.c	\
 		my_printf/binary.c
 
-PROG =		sokoban.c
+PROG =		sokoban.c	\
+			file_to_str.c
 
 MAIN	=	my_sokoban
 
