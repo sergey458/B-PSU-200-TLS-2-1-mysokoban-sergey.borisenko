@@ -32,6 +32,7 @@ int print_map(int *cl, int *xy, char **map, int the_o)
         for (int j = 0; j < cl[0]; j++) {
             print_pix_map(map, xy, i, j);
             the_o = find_o(the_o, map, i, j);
+            delete_p(map, i, j);
         }
     }
     return the_o;
@@ -46,8 +47,8 @@ void moving(char **argv, char *player, int key, int end)
     int the_o = 0;
 
     getmaxyx(stdscr, xy[0], xy[1]);
-    xy[0] = 2;
-    xy[1] = 4;
+    xy[1] = find_x_p(map, cl);
+    xy[0] = find_y_p(map, cl);
     noecho();
     while (end != 1) {
         mvprintw(xy[0], xy[1], "%s", player);

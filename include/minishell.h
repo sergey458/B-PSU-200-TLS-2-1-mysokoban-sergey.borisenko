@@ -15,4 +15,7 @@ int check_conditions(int *xy, int key, int end, char **map);
 int check_o(int the_o, char **map, int i, int j);
 void print_pix_map(char **map, int *xy, int i, int j);
 int find_o(int the_o, char **map, int i, int j);
+void delete_p(char **map, int i, int j);
+int find_x_p(char **map, int *cl);
+int find_y_p(char **map, int *cl);
 #endif
