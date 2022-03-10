@@ -60,6 +60,17 @@ void moving(char **argv, char *player, int key, int end)
     }
 }
 
+void display_h(void)
+{
+    my_printf("%s", "USAGE\n");
+    my_printf("%s", "   ./my_sokoban map\n");
+    my_printf("%s", "DESCRIPTION\n");
+    my_printf("%s", "   map file representing the warehouse map, ");
+    my_printf("%s", "containing '#' for walls,\n");
+    my_printf("%s", "       'P' for the player, 'X' for the boxes and ");
+    my_printf("%s", "'O' for storage locations.\n");
+}
+
 int main(int argc, char **argv)
 {
     int exit = 0;
@@ -68,11 +79,15 @@ int main(int argc, char **argv)
     int end;
 
     if (argc == 2) {
-        initscr();
-        raw();
-        keypad(stdscr, TRUE);
-        moving(argv, player, key, end);
-        endwin();
+        if (argv[1][1] == 'h')
+            display_h();
+        else {
+            initscr();
+            raw();
+            keypad(stdscr, TRUE);
+            moving(argv, player, key, end);
+            endwin();
+        }
     } else {
         exit = 84;
     }
