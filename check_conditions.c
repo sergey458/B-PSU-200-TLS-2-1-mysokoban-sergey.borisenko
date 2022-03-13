@@ -67,7 +67,7 @@ void move_left(int *xy, int key, int end, char **map)
 
 int check_conditions(int *xy, int key, int end, char **map)
 {
-    if (key == 32)
+    if (key == 27)
         end = 1;
     if (key == 259 && map[xy[0] - 1][xy[1]] != '#')
         move_up(xy, key, end, map);

@@ -53,7 +53,9 @@ PROG =		sokoban.c	\
 			file_to_str.c	\
 			check_conditions.c	\
 			o_manager.c	\
-			p_manager.c
+			p_manager.c	\
+			reset.c	\
+			map_verificator.c
 
 MAIN	=	my_sokoban
 

@@ -55,6 +55,8 @@ void moving(char **argv, char *player, int key, int end)
         print_map(cl, xy, map, the_o);
         key = getch();
         end = check_conditions(xy, key, end, map);
+        map = do_reset(argv, map, cl, key);
+        place_player(map, cl, key, xy);
         refresh();
         clear();
         end = check_win(the_o, end, cl, map);
@@ -79,7 +81,8 @@ int main(int argc, char **argv)
     int key;
     int end;
 
-    if (argc == 2) {
+    exit = verify_map(exit, argv);
+    if (argc == 2 && exit == 0) {
         if (argv[1][1] == 'h')
             display_h();
         else {
@@ -89,8 +92,7 @@ int main(int argc, char **argv)
             moving(argv, player, key, end);
             endwin();
         }
-    } else {
+    } else
         exit = 84;
-    }
     return exit;
 }
